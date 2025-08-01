@@ -4,8 +4,6 @@ import { Component } from '@angular/core';
   selector: 'app-productos',
   imports: [],
   templateUrl: './productos.component.html',
-  styleUrl: './productos.component.css'
+  styleUrl: './productos.component.css',
 })
-export class ProductosComponent {
-
-}
+export default class ProductosComponent {}
