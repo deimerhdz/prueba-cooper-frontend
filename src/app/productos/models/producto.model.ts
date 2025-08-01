@@ -1,7 +1,7 @@
 export interface Producto {
   id: string;
   nombre: string;
-  descripcip: string;
+  descripcion: string;
   precio: string;
   categoria: string;
 }

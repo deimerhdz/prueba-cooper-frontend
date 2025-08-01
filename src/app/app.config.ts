@@ -10,13 +10,15 @@ import {
 import { provideStore } from '@ngrx/store';
 import { provideEffects } from '@ngrx/effects';
 import { HttpInterceptor } from './interceptors/http-interceptor';
+import { ProductoEffects } from './productos/efects/producto.effects';
+import { productReducer } from './productos/reducers/producto.reducer';
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideHttpClient(withFetch(), withInterceptors([HttpInterceptor])),
     provideZoneChangeDetection({ eventCoalescing: true }),
     provideRouter(routes),
-    provideStore(),
-    provideEffects(),
+    provideStore({ products: productReducer }),
+    provideEffects([ProductoEffects]),
   ],
 };
