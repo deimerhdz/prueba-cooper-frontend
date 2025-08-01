@@ -10,10 +10,13 @@ import { catchError, of, tap } from 'rxjs';
 export class AuthService {
   private url = environment.api_url;
   private httpClient = inject(HttpClient);
-
-  login(credenciales: Credenciales) {
+  private isAuthenticated = false;
+  constructor() {
+    this.isAuthenticated = !!localStorage.getItem('token');
+  }
+  login(credenciales: Partial<Credenciales>) {
     return this.httpClient
-      .post<AuthResponse>(`${this.url}/login`, credenciales)
+      .post<AuthResponse>(`${this.url}/auth/login`, credenciales)
       .pipe(
         tap((resp) => this.handleAuthSuccess(resp)),
         catchError((error: any) => this.handleAuthError(error))
@@ -31,5 +34,9 @@ export class AuthService {
   }
   logout() {
     localStorage.clear();
+  }
+
+  isAuthenticatedUser(): boolean {
+    return this.isAuthenticated;
   }
 }

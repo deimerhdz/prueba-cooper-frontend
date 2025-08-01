@@ -1,9 +1,11 @@
 import { Routes } from '@angular/router';
+import { AuthenticatedGuard } from './auth/guard/authenticated.guard';
 
 export const routes: Routes = [
   {
     path: 'productos',
     loadComponent: () => import(`./pages/productos/productos.component`),
+    canActivate: [AuthenticatedGuard],
   },
   {
     path: 'login',
