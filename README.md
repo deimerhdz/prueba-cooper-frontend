@@ -2,13 +2,37 @@
 
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.0.0.
 
+## 🌐 Configurar variables de entorno en Angular
+
+Angular gestiona variables de entorno mediante archivos ubicados en `src/environments`.
+
+## 📦 Instalación de dependencias Angular
+
+Antes de ejecutar el proyecto Angular, asegúrate de instalar todas las dependencias necesarias.
+
+### 1. Instalar Angular CLI (si aún no lo tienes)
+
+```
+npm install
+```
+
+### 📁 1. Crear archivo de entorno local
+
+Si aún no existe, crea el archivo `src/environments/environment.ts` con el siguiente contenido:
+
+````ts
+export const environment = {
+  production: false,
+  api_url: 'http://localhost:3000',
+};
+
 ## Development server
 
 To start a local development server, run:
 
 ```bash
 ng serve
-```
+````
 
 Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
 
